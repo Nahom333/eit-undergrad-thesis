@@ -1,6 +1,6 @@
 % Simulation first: learn the pipeline before the hardware exists.
 % UNTESTED SKELETON. Compare with the EIDORS 2D tutorials.
-run('path/to/eidors/startup.m');          % TODO: your EIDORS path
+run('C:/Users/User/Desktop/EIT(official)/eidors-v3.12-ng/eidors/startup.m');          % TODO: your EIDORS path
 
 n_elec = 8;
 imdl = mk_common_model('c2c2', n_elec);   % 2D circular model, 8 electrodes (check the name in the docs)
