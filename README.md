@@ -3,11 +3,11 @@
 Undergraduate thesis, School of Electrical and Computer Engineering, Addis Ababa University (electronics stream).
 Author: Nahom Zeray. Supervisor: Dr Lebsework Negash. Co-advisor: Dr Mengesha Mamo.
 
-## What this project is (2-3 sentences, in my own words)
-TODO: write this yourself after the first week. Say what EIT is, what you are building, and what you measure.
+## What this project is
+Electrical impedance tomography (EIT) creates a picture of what is inside an object by passing small currents between electrodes around it and measuring the voltages that occur. I am building a low-cost 8-electrode EIT system and testing it on a saline tank- how accurately it finds objects, and what happens to the image when one electrode makes bad contact or disconnects.
 
 ## Status
-TODO: update this one line every week. Example: "Week 3: one measurement channel works, first noise test done."
+Dec 2026- design note 00 (how EIT works) and the first EIDORS simulation are done. Next- position-error and faulty-electrode simulations, then circuit simulations in LTspice.
 
 ## What is in this repo
 | Folder | What goes there |
@@ -16,7 +16,7 @@ TODO: update this one line every week. Example: "Week 3: one measurement channel
 | hardware/ | design notes per block, schematics, PCB files, bill of materials |
 | firmware/ | STM32 code and the serial data format |
 | host/ | laptop script that reads the STM32 and does the demodulation |
-| eidors/ | MATLAB/Octave scripts that turn readings into images |
+| eidors/ | Octave scripts that turn readings into images |
 | analysis/ | scripts that compute SNR, position error, size error, fault results |
 | tests/ | the written protocol for each experiment |
 | data/ | raw and processed measurements |
@@ -26,4 +26,4 @@ TODO: update this one line every week. Example: "Week 3: one measurement channel
 Read docs/00_START_HERE.md.
 
 ## Results
-TODO: fill in at the end. Noise result, position error, size error, fault result, final cost.
+Coming as the experiments are done: noise level, position error, size error, faulty-electrode results and final cost.
