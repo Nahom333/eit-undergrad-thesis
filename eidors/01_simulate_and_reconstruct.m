@@ -45,3 +45,17 @@ end
 %   knob 0.001 -> fake patches from the noise
 %   knob 0.03  -> soft blob in the right place (default, used for now)
 %   knob 1     -> too blurry
+
+% --- Report figure: true object and the three knob values side by side ----
+fig = figure('Position', [100 100 1200 330]);
+subplot(1, 4, 1); show_fem(img_i); axis off; title('True object');
+for k = 1:numel(knobs)
+  imdl.hyperparameter.value = knobs(k);
+  img_rec = inv_solve(imdl, vh, vi_n);
+  subplot(1, 4, k+1); show_fem(img_rec); axis off;
+  title(sprintf('Knob = %g', knobs(k)));
+end
+here = fileparts(mfilename('fullpath'));
+outfig = fullfile(here, '..', 'figures', 'sim1_knob_comparison.png');
+print(fig, outfig, '-dpng', '-r150');
+fprintf('Saved: %s\n', outfig);
