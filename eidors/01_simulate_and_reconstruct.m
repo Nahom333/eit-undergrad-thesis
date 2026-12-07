@@ -1,19 +1,47 @@
-% Simulation first: learn the pipeline before the hardware exists.
-% UNTESTED SKELETON. Compare with the EIDORS 2D tutorials.
-run('C:/Users/User/Desktop/EIT(official)/eidors-v3.12-ng/eidors/startup.m');          % TODO: your EIDORS path
+% Simulation 1: one plastic object in an 8-electrode tank
+% Nahom Zeray - EIT thesis
+% Run the whole file in Octave (press F5 in the editor, or type: run('01_simulate_and_reconstruct.m'))
 
-n_elec = 8;
-imdl = mk_common_model('c2c2', n_elec);   % 2D circular model, 8 electrodes (check the name in the docs)
-fmdl = imdl.fwd_model;
+% --- Load EIDORS ---------------------------------------------------------
+run('C:/Users/User/Desktop/EIT(official)/eidors-v3.12-ng/eidors/startup.m');
 
-% Adjacent injection, adjacent measurement
-% TODO: confirm the arguments of mk_stim_patterns in the EIDORS docs
-fmdl.stimulation = mk_stim_patterns(n_elec, 1, [0 1], [0 1], {'no_meas_current'}, 1);
-imdl.fwd_model = fmdl;
+% --- Step 1: build the virtual tank -------------------------------------
+% Round 2D tank, radius 1, cut into small triangles, 8 electrodes on the edge
+imdl = mk_common_model('c2c2', 8);
 
-% Homogeneous and with a simulated object
-img_h = mk_image(fmdl, 1);
-v_h = fwd_solve(img_h);
-% TODO: build an inhomogeneous image with a small "plastic" region, solve again
-% TODO: reconstruct the difference image and show it (inv_solve, show_fem)
-% TODO: check that v_h.meas has 40 values
+% --- Step 2: two tanks, "before" and "after" ----------------------------
+img_h = mk_image(imdl, 1);   % empty tank: all water (conductivity 1)
+img_i = img_h;               % copy, the plastic goes in here
+
+% --- Step 3: hide the plastic object ------------------------------------
+% A small circle: centre (x0, y0), radius r. Change these to move the object.
+x0 = 0.5;  y0 = 0.3;  r = 0.15;
+sel = @(x,y,z) (x-x0).^2 + (y-y0).^2 < r^2;          % "is this point on the coin?"
+img_i.elem_data = 1 - 0.99*elem_select(img_i.fwd_model, sel);   % inside = 0.01 (plastic), outside = 1 (water)
+
+figure; show_fem(img_i); title('True object');
+
+% --- Step 4: forward problem (the "real world" makes the voltages) ------
+vh = fwd_solve(img_h);   % 40 voltages, empty tank
+vi = fwd_solve(img_i);   % 40 voltages, with plastic
+
+% --- Step 5: add noise, as real op-amps would --------------------------
+randn('state', 1);                    % fixed seed, so every run gives the same noise
+noise_level = 0.02;
+vi_n = vi;
+vi_n.meas = vi.meas + noise_level * randn(size(vi.meas));
+
+% --- Step 6: inverse problem with three smoothing knob values -----------
+% The software only gets imdl (empty tank shape), vh and vi_n.
+knobs = [0.001, 0.03, 1];
+for k = 1:numel(knobs)
+  imdl.hyperparameter.value = knobs(k);
+  img_rec = inv_solve(imdl, vh, vi_n);
+  figure; show_fem(img_rec);
+  title(sprintf('Reconstruction, knob = %g', knobs(k)));
+end
+
+% Results (Dec 2 2026):
+%   knob 0.001 -> fake patches from the noise
+%   knob 0.03  -> soft blob in the right place (default, used for now)
+%   knob 1     -> too blurry
