@@ -1,18 +1,10 @@
 # Decision log
 
-One entry each time you choose between options. This becomes the "design choices" part of the report.
 
-## Template
-### YYYY-MM-DD: short title
-- Options I looked at:
-- What I chose:
-- Why (numbers if I have them):
-- What would make me change my mind:
+### 2026-12-08- Simulating the faulty electrode
 
-## Decisions
-### 2026-10-26: Thesis topic
-- Chose: low-cost eight-electrode EIT, with a small faulty-electrode experiment (compensation left as future work).
-- Why: TODO (write it in your own words)
+- I tested by raising one electrode's contact resistance up to x1,000,000, but the readings did not change at all (biggest change was 0.00000). The reason  is that the software assumes a perfect voltmeter and a perfect current source, and readings at current-carrying electrodes are skipped.
 
-### TODO: Hand-etched boards vs JLCPCB
-(decide at the end of week 5, using the noise test result)
+- So in simulation 3 I decided to model two clear faults instead which are current loss on injection (100%, 90%, 70%, 50%) and a disconnected electrode.
+
+- Issues such as Signal shrink, extra noise, common-mode error,are left for hardware because their size depends on my real circuit.
