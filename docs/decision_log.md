@@ -19,3 +19,8 @@
 noise (0.02), so my results barely changed. 
 
 - So I decided to keep the finer mesh for all "real world" voltages from now on.
+
+Noise level
+
+ - I add noise of 0.02 to every reading. The average empty-tank reading is
+0.78, so the SNR is about 32 dB. Real low-cost systems reach 40-55 dB, so my results are a worst case.
