@@ -5,6 +5,7 @@
 % does not decide the answer.
 % Nahom Zeray - EIT thesis
 % Run with F5. Takes a little longer than before (9 positions x 20 repeats).
+% Needs check_same_electrodes.m in the same folder.
 
 % --- Load EIDORS ---------------------------------------------------------
 run('C:/Users/User/Desktop/EIT(official)/eidors-v3.12-ng/eidors/startup.m');
@@ -14,8 +15,13 @@ imdl = mk_common_model('c2c2', 8);
 imdl.hyperparameter.value = 0.03;   % smoothing knob, kept the same for every test
 fmdl = imdl.fwd_model;
 
-img_h = mk_image(imdl, 1);          % empty tank ("before")
-vh = fwd_solve(img_h);              % its 40 voltages
+% "Real world" tank: a FINER mesh than the software's, so the two sides do not
+% share the same triangles (avoids the "inverse crime", see decision log).
+fmdl_fine = getfield(mk_common_model('d2c2', 8), 'fwd_model');
+check_same_electrodes(fmdl, fmdl_fine);
+img_h_fine = mk_image(fmdl_fine, 1);   % empty tank, real world
+vh = fwd_solve(img_h_fine);            % its 40 voltages
+img_h = mk_image(imdl, 1);             % software's empty tank (used for drawing only)
 
 r_obj = 0.15;                       % size of the plastic coin
 noise_level = 0.02;                 % same noise as simulation 1
@@ -47,9 +53,9 @@ for k = 1:n
   x0 = pos(k,1);  y0 = pos(k,2);
 
   % 1. Hide the plastic at this position ("after" tank), and make its voltages
-  img_i = img_h;
+  img_i = img_h_fine;                                    % coin is made on the FINE tank
   sel = @(x,y,z) (x-x0).^2 + (y-y0).^2 < r_obj^2;
-  img_i.elem_data = 1 - 0.99*elem_select(fmdl, sel);
+  img_i.elem_data = 1 - 0.99*elem_select(fmdl_fine, sel);
   vi_clean = fwd_solve(img_i);
 
   for j = 1:N_REPEAT
@@ -110,6 +116,10 @@ for k = 1:n
 end
 fclose(fid);
 fprintf('Saved: %s\n', outfile);
+
+figfile = fullfile(here, '..', 'figures', 'sim2_nine_positions.png');
+print(fig_img, figfile, '-dpng', '-r120');
+fprintf('Saved: %s\n', figfile);
 
 % --- Plot averages, with bars showing the spread between tries ----------
 toEl  = [1 2 3 4 5];   % centre + toward an electrode

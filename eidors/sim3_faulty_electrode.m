@@ -2,6 +2,7 @@
 % and does it matter where the faulty electrode is compared with the coin?
 % Nahom Zeray - EIT thesis
 % Run with F5. About 300 reconstructions, so it takes a little while.
+% Needs check_same_electrodes.m in the same folder.
 %
 % The story:
 %  - First a reference is measured with an EMPTY tank and ALL electrodes good.
@@ -20,16 +21,20 @@ imdl = mk_common_model('c2c2', 8);
 imdl.hyperparameter.value = 0.03;
 fmdl = imdl.fwd_model;
 
-img_h = mk_image(imdl, 1);
-vh = fwd_solve(img_h);              % reference: empty tank, all electrodes good
+% "Real world" tank: a FINER mesh than the software's (avoids the "inverse crime").
+fmdl_fine = getfield(mk_common_model('d2c2', 8), 'fwd_model');
+check_same_electrodes(fmdl, fmdl_fine);
+img_h_fine = mk_image(fmdl_fine, 1);
+vh = fwd_solve(img_h_fine);         % reference: empty tank, all electrodes good
+img_h = mk_image(imdl, 1);          % software's empty tank (used for drawing only)
 
 r_obj = 0.15;  noise_level = 0.02;  N_REPEAT = 20;
 
 % --- The coin: one fixed place ------------------------------------------
 x0 = 0.5;  y0 = 0;                  % halfway out, toward the electrode on the right
-img_i = img_h;
+img_i = img_h_fine;                 % coin is made on the FINE tank
 sel = @(x,y,z) (x-x0).^2 + (y-y0).^2 < r_obj^2;
-img_i.elem_data = 1 - 0.99*elem_select(fmdl, sel);
+img_i.elem_data = 1 - 0.99*elem_select(fmdl_fine, sel);
 vi_clean = fwd_solve(img_i);        % coin in, all electrodes good, no noise
 
 % --- Fault levels --------------------------------------------------------
@@ -59,9 +64,9 @@ fprintf('\nBad electrode near = %d, middle = %d, far = %d\n', e_near, e_mid, e_f
 % mea(r,e) = 1 if electrode e is one of the two measuring electrodes of reading r
 n_meas = numel(vh.meas);
 inj = zeros(n_meas, n_elec);  mea = zeros(n_meas, n_elec);  r = 0;
-for s = 1:numel(fmdl.stimulation)
-  sp = full(fmdl.stimulation(s).stim_pattern(:))';
-  mp = full(fmdl.stimulation(s).meas_pattern);
+for s = 1:numel(fmdl_fine.stimulation)
+  sp = full(fmdl_fine.stimulation(s).stim_pattern(:))';
+  mp = full(fmdl_fine.stimulation(s).meas_pattern);
   for m = 1:size(mp, 1)
     r = r + 1;
     inj(r,:) = (sp ~= 0);
