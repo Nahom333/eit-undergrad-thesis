@@ -1,13 +1,12 @@
-# Open questions (decide these before building)
+# Open questions and design choices
 
-These are things the proposal does not fix. For each one write your current answer and why.
-Do not leave them blank for long: several of them change which parts you buy.
+This table records the design choices my proposal did not fix, with my answer and the reason for each.
 
-| # | Question | My answer (TODO) | Why / what I based it on | Date decided |
+| # | Question | My answer | Why / what I based it on | Date decided |
 |---|---|---|---|---|
-| 1 | Drive frequency (what Hz do I inject at?) | | Think about: electrode-water contact, CD4051 and op-amp bandwidth, how fast the STM32 ADC can sample | |
-| 2 | Current amplitude (peak, in mA or uA) | | Think about: voltage swing at the electrodes, Howland source supply rails, signal vs noise | |
-| 3 | Supply rails for the analog part (single or dual?) | | The TL071, TL084 and NE5532 want dual rails; the STM32 ADC wants 0 to 3.3 V. How do I connect the two worlds? | |
+| 1 | Drive frequency (what Hz do I inject at?) | 10 kHz (fallback 5 kHz) | Far above the 50 Hz hum, good electrode contact (the contact acts like a capacitor), comfortable for the op-amps and STM32 ADC, common in low-cost EIT | 2026-12-16 |
+| 2 | Current amplitude (peak, in mA or uA) | About 1 mA at 10 kHz | Leaves about 5-10x spare voltage for bad contacts (path about 1-2 kOhm, estimate to be measured), clear signal, within the medical limit of about 1 mA at 10 kHz (to verify in IEC 60601), common in EIT | 2026-12-16 |
+| 3 | Supply rails for the analog part (single or dual?) | Dual ±12 V for the op-amps; STM32 on its own 3.3 V | AC signal swings above and below zero, so dual rails. ±12 V gives an output ceiling of about ±10 V, so at 1 mA the path can reach about 10 kOhm before the current source runs out. TL071/TL084/NE5532 all fine at ±12 V. A level shift to 0-3.3 V is needed before the ADC (later) | 2026-12-16 |
 | 4 | The noise limit for the "Noise within the limit?" decision | | The flow chart branches on this. Write the number BEFORE you measure, or you will be tempted to pick it afterwards | |
 | 5 | Tank diameter and water depth | 20 cm across (radius 10 cm). Depth still to decide. | Easy to get, easy maths (simulation distance x 10 = cm), similar to other student setups | 2026-12-16 |
 | 6 | Electrode material and size | | Stainless steel is common. What will you have access to? | |

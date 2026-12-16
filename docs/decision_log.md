@@ -28,3 +28,10 @@ Noise level
 ### 2026-12-16: Tank size
 
 - My tank will be about 20 cm across (radius 10 cm). It is easy to get and makes the maths simple: every simulation distance times 10 gives centimetres.
+
+### 2026-12-16: Main circuit numbers
+
+- Drive frequency: 10 kHz (fallback 5 kHz). Far above the 50 Hz hum, good electrode contact, easy for the op-amps and the ADC.
+- Current: about 1 mA. Clear signal, and the current source can handle a path of up to about 10 kOhm before it runs out of voltage (5 mA would only handle about 2 kOhm). Also within the medical limit at 10 kHz (to verify). If the noise is too high, average more cycles instead of raising the current.
+- Supply: ±12 V for the analog circuits, giving an output ceiling of about ±10 V. The STM32 runs on 3.3 V, so the signal needs a level shift before the ADC.
+- The STM32 board must have a DAC (the Blue Pill STM32F103C8 does not).
