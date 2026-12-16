@@ -9,7 +9,7 @@ Do not leave them blank for long: several of them change which parts you buy.
 | 2 | Current amplitude (peak, in mA or uA) | | Think about: voltage swing at the electrodes, Howland source supply rails, signal vs noise | |
 | 3 | Supply rails for the analog part (single or dual?) | | The TL071, TL084 and NE5532 want dual rails; the STM32 ADC wants 0 to 3.3 V. How do I connect the two worlds? | |
 | 4 | The noise limit for the "Noise within the limit?" decision | | The flow chart branches on this. Write the number BEFORE you measure, or you will be tempted to pick it afterwards | |
-| 5 | Tank diameter and water depth | | | |
+| 5 | Tank diameter and water depth | 20 cm across (radius 10 cm). Depth still to decide. | Easy to get, easy maths (simulation distance x 10 = cm), similar to other student setups | 2026-12-16 |
 | 6 | Electrode material and size | | Stainless steel is common. What will you have access to? | |
 | 7 | Salt concentration / water conductivity | | Measure it with something, do not guess | |
 | 8 | Plastic object sizes and the positions you will test | | Positions must be measurable with a ruler (specific objective 3) | |
