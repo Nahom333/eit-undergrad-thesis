@@ -24,4 +24,11 @@ All distances in my simulations are fractions of the tank radius. My tank is 20 
 - Test a fault that is present in both measurements.
 - Repeat simulations 2 and 3 at a realistic noise level (about 55 dB).
 - Measure signal shrink, extra noise and common-mode error on the real hardware.
-- Automatic fault detection and compensation, human use, other applications.
+- Find a faulty electrode automatically and rebuild the image without it. Other researchers have already shown that a faulty electrode can be detected automatically (Asfaw and Adler, 2004; Hartinger et al., 2009), and that the image can be rebuilt by ignoring the measurements that use the bad electrode (Adler, 2004). EIDORS already has a function for this (`meas_icov_rm_elecs`), so adding detection and repair is a natural next step for this system.
+- Human use and other applications.
+
+## References for this chapter (to move to the main reference list)
+
+- Adler, A. (2004). Accounting for erroneous electrode data in electrical impedance tomography. *Physiological Measurement*, 25(1), 227–238.
+- Asfaw, Y. and Adler, A. (2004). Automatic detection of detached and erroneous electrodes in electrical impedance tomography. Conference paper, ICEBI 2004. (A journal version also exists; check its details before the final thesis.)
+- Hartinger, A. E., Guardo, R., Adler, A. and Gagnon, H. (2009). Real-time management of faulty electrodes in electrical impedance tomography. *IEEE Transactions on Biomedical Engineering*. (Add volume and pages before the final thesis.)
