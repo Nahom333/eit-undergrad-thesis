@@ -1,0 +1,15 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\User\Desktop\EIT thesis\eit-thesis\hardware\ltspice\04_howland_mismatch.net
+Start Time: Fri Dec 18 16:00:01 2026
+solver = Normal
+Maximum thread count: 4
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\User\Desktop\EIT thesis\eit-thesis\hardware\ltspice\04_howland_mismatch.net
+C:\Users\User\AppData\Local\LTspice\lib\sub\ADI.lib
+
+Total elapsed time: 0.333 seconds.

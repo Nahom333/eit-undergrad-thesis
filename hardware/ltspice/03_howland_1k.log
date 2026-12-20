@@ -1,0 +1,15 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\User\Documents\LTspice\03_howland_1k.net
+Start Time: Wed Dec 16 23:08:40 2026
+solver = Normal
+Maximum thread count: 4
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\User\Documents\LTspice\03_howland_1k.net
+C:\Users\User\AppData\Local\LTspice\lib\sub\ADI.lib
+
+Total elapsed time: 0.312 seconds.
