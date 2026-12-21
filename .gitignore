@@ -16,3 +16,7 @@ Release/
 # Keep data small: commit processed CSVs, not huge raw dumps
 data/raw/*.npy
 .DS_Store
+# LTspice output files (recreate by running the .asc)
+*.raw
+*.log
+*.net
